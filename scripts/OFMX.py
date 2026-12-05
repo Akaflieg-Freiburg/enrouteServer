@@ -66,16 +66,24 @@ def readAirspace(aseNode, shapeRoot, cat, nam, numCoordDigits):
 
     :param numCoordDigits: Numer of digits for coordinate pairs
 
-    :returns: A feature dictionary, ready for inclusion in GeoJSON
+    :returns: A feature dictionary, ready for inclusion in GeoJSON, or None
+        if the shape file contains no geometry for the airspace
 
     """
 
     aseUid = aseNode.find('AseUid')
     mid = aseUid.get('mid')
 
-    # Get geometry
+    # Get geometry. An OFMX file also contains airspaces of neighbouring
+    # regions. Since AIRAC 2612, the shape file sometimes lacks the geometry
+    # of some of these; it is only in the neighbouring region's shape file.
+    # Skip these airspaces; they are read with the neighbouring region.
+    gmlPosListNode = shapeRoot.find("./Ase/AseUid[@mid='{}']/../gmlPosList".format(mid))
+    if gmlPosListNode is None:
+        print("WARNING: No geometry found for airspace {} ({}, region {}), skipping".format(nam, mid, aseUid.get('region')))
+        return None
     coordinates = []
-    gmlPosList = shapeRoot.find("./Ase/AseUid[@mid='{}']/../gmlPosList".format(mid)).text
+    gmlPosList = gmlPosListNode.text
     for coordinateTripleString in gmlPosList.split():
         coordinateTriple = coordinateTripleString.split(",")
         coordinate = [round(float(coordinateTriple[0]), numCoordDigits), round(float(coordinateTriple[1]), numCoordDigits)]
@@ -175,7 +183,8 @@ def readFeatures_FISSectors(root, shapeRoot, numCoordDigits):
             label = callSign + " " + frequency
 
         FISfeature = readAirspace(Ase, shapeRoot, 'FIS', label, numCoordDigits)
-        FISfeatures.append(FISfeature)
+        if FISfeature is not None:
+            FISfeatures.append(FISfeature)
     return FISfeatures
 
 
@@ -199,7 +208,8 @@ def readFeatures_NRA(root, shapeRoot, numCoordDigits):
     NRAfeatures = []
     for nra in root.findall("./Ase/AseUid[codeType='NRA']/.."):
         NRAfeature = readAirspace(nra, shapeRoot, 'NRA', nra.find('txtName').text, numCoordDigits)
-        NRAfeatures.append(NRAfeature)
+        if NRAfeature is not None:
+            NRAfeatures.append(NRAfeature)
     return NRAfeatures
 
 
