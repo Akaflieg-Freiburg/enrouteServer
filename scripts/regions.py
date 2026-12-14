@@ -47,6 +47,7 @@ regions = [
     {'continent': 'Asia', 'name': 'Laos', 'bbox': [100.115987583, 13.88109101, 107.564525181, 22.4647531194], 'country': 'Laos'},
     {'continent': 'Asia', 'name': 'Malaysia', 'bbox': [100.085756871, 0.773131415201, 119.181903925, 6.92805288332], 'country': 'Malaysia'},
     {'continent': 'Asia', 'name': 'Nepal', 'bbox': [80.02361, 26.31982, 88.22574, 30.47746], 'country': 'Nepal'},
+    {'continent': 'Asia', 'name': 'Pakistan', 'bbox': [60.872855, 23.804687, 77.120391, 37.084107], 'country': 'Pakistan'},
     {'continent': 'Asia', 'name': 'Philippines', 'bbox': [116.95, 4.6557, 126.62, 21.122], 'country': 'Philippines'},
     {'continent': 'Asia', 'name': 'Qatar', 'bbox': [50.554, 24.467, 52.646, 26.446], 'country': 'Qatar'},
     {'continent': 'Asia', 'name': 'Saudi Arabia', 'bbox': [34.573, 16.371, 55.638, 32.121], 'country': 'Saudi Arabia'},
