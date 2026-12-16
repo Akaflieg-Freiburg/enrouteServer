@@ -25,8 +25,8 @@ import sys
 
 stagingDir = "../staging"
 serverURL = 'https://enroute-data.akaflieg-freiburg.de/enroute-GeoJSONv003'
-whatsNewText = 'Enroute Flight Navigation now offers VFR charts from open flightmaps for many European countries, including Austria, France, Germany, Italy, Poland, Sweden and Switzerland. The charts are updated with every AIRAC cycle. Open the main menu and go to "Library/Maps and Data" to download them.'
-minAppVersion = '2.31.8'
+whatsNewText = 'Enroute Flight Navigation now offers VFR charts for Pakistan.'
+minAppVersion = '3.0.0'
 
 # Go to output directory
 os.chdir('out')
